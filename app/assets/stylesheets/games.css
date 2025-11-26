@@ -1,0 +1,117 @@
+/* games.css - clean modern UI */
+:root{
+  --bg: #071026;
+  --panel: rgba(255,255,255,0.03);
+  --accent: #ff7a59;
+  --accent-2: #68b8ff;
+  --glass: rgba(255,255,255,0.04);
+  --muted: #b9d7f6;
+  --radius: 14px;
+}
+
+/* Page */
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #041223 0%, #071026 60%);
+  color:#eaf5ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px;
+}
+
+.wrap{ width:100%; max-width:900px; margin:0 auto; padding:8px; }
+
+.header{ text-align:center; margin-bottom:18px }
+.title{ font-size:32px; margin:0; letter-spacing:0.4px; }
+.subtitle{ margin:6px 0 0; color:var(--muted); font-size:14px }
+
+/* Card */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:18px;
+  padding:18px;
+  box-shadow: 0 12px 40px rgba(3,8,21,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* top row */
+.top-row{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+.status{ font-weight:600; background:var(--glass); padding:8px 12px; border-radius:10px; color:#dff3ff }
+.controls{ display:flex; gap:8px }
+
+/* buttons */
+.btn{
+  background: linear-gradient(90deg, var(--accent), #ffb199);
+  color: #071026;
+  border: none;
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 6px 18px rgba(255,122,89,0.12);
+}
+.btn.ghost{
+  background: transparent;
+  color: var(--muted);
+  border:1px solid rgba(255,255,255,0.04);
+  box-shadow:none;
+}
+
+/* scoreboard */
+.scoreboard{ display:flex; justify-content:center; gap:18px; margin-bottom:18px }
+.score{ text-align:center }
+.label{ font-size:12px; color:var(--muted) }
+.value{ font-size:20px; font-weight:800 }
+
+/* board */
+.board{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+  padding:12px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+.cell{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  height:110px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:44px;
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,0.03);
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  user-select:none;
+}
+.cell:active{ transform: translateY(2px) }
+.cell:focus{ outline:none; box-shadow: 0 8px 24px rgba(6,20,40,0.6), 0 0 0 6px rgba(104,184,255,0.06) }
+.mark{ font-weight:900; text-shadow: 0 6px 20px rgba(2,6,23,0.7) }
+
+.cell.x .mark{ color: var(--accent) }
+.cell.o .mark{ color: var(--accent-2) }
+
+/* winning highlight */
+.cell.win{ box-shadow: 0 10px 30px rgba(255,122,89,0.14) inset; transform: scale(1.04) }
+
+/* help */
+.help{ margin-top:12px; color:var(--muted); font-size:13px; text-align:center }
+
+/* modal */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(3,8,20,0.5); }
+.modal.hidden{ display:none }
+.modal-card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:14px; width:320px; text-align:center; border:1px solid rgba(255,255,255,0.04) }
+.modal-body{ font-weight:800; margin-bottom:12px; font-size:18px }
+.modal-actions{ display:flex; gap:8px; justify-content:center }
+
+/* responsive */
+@media (max-width:560px){
+  .cell{ height:78px; font-size:28px }
+  .board{ gap:8px; padding:8px }
+  .title{ font-size:22px }
+}

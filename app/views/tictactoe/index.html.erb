@@ -1,0 +1,23 @@
+<div class="w-full max-w-lg mx-auto mt-10 text-center">
+  <h1 class="text-3xl font-bold text-green-400 mb-4">Tic-Tac-Toe</h1>
+  <p id="turn-label" class="text-lg text-white mb-6">Turn: X</p>
+
+  <div data-controller="game"
+       class="grid grid-cols-3 gap-3 p-4 bg-gray-900 rounded-xl">
+
+    <% (0..8).each do |i| %>
+      <button
+        class="cell h-24 text-4xl text-white bg-gray-800 rounded-xl flex items-center justify-center hover:bg-gray-700 transition"
+        data-game-target="cell"
+        data-action="click->game#cellClick"
+        data-game-index="<%= i %>">
+      </button>
+    <% end %>
+
+  </div>
+
+  <button onclick="Stimulus.controllers[0].resetBoard()"
+          class="mt-6 px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+    Restart Game
+  </button>
+</div>

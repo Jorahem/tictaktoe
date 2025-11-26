@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Tic Tac Toe</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "games", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="page-bg">
+    <main class="wrap">
+      <header class="header">
+        <h1 class="title">Tic-Tac-Toe</h1>
+        <p class="subtitle">Play locally — click or press 1–9 to mark squares</p>
+      </header>
+
+      <section data-controller="game" class="card">
+        <div class="top-row">
+          <div class="status" data-game-target="status">Turn: <strong data-game-target="current">X</strong></div>
+          <div class="controls">
+            <button class="btn" data-action="click->game#newGame">New Game</button>
+            <button class="btn ghost" data-action="click->game#resetScores">Reset Scores</button>
+          </div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score">
+            <div class="label">X</div>
+            <div class="value" data-game-target="xScore">0</div>
+          </div>
+          <div class="score">
+            <div class="label">Draws</div>
+            <div class="value" data-game-target="drawScore">0</div>
+          </div>
+          <div class="score">
+            <div class="label">O</div>
+            <div class="value" data-game-target="oScore">0</div>
+          </div>
+        </div>
+
+        <div class="board" role="grid" aria-label="Tic Tac Toe board">
+          <% 9.times do |i| %>
+            <button class="cell" type="button"
+                    data-action="click->game#cellClick keydown->game#cellKeydown"
+                    data-game-index="<%= i %>"
+                    data-game-target="cell"
+                    aria-label="Cell <%= i+1 %>">
+              <span class="mark" data-game-target="mark"></span>
+            </button>
+          <% end %>
+        </div>
+
+        <footer class="help">
+          <p>Tip: Use numeric keys (1 bottom-left → 9 top-right) or click. Board is accessible via keyboard.</p>
+        </footer>
+
+        <!-- Modal shown on win/draw -->
+        <div class="modal hidden" data-game-target="modal" role="dialog" aria-modal="true">
+          <div class="modal-card">
+            <div class="modal-body" data-game-target="modalText">You win!</div>
+            <div class="modal-actions">
+              <button class="btn" data-action="click->game#newGame">Play Again</button>
+              <button class="btn ghost" data-action="click->game#closeModal">Keep Scores</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </body>
+</html>
